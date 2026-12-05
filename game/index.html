@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainword — every word starts where the last one ended</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>CHAINWORD</h1>
+  <p class="tagline">Every word starts where the last one ended.</p>
+</header>
+<main class="layout">
+  <section class="board-side">
+    <div id="board" class="board" aria-label="letter board"></div>
+    <div class="word-row">
+      <div class="current"><span class="label">Your word</span><span id="word">—</span></div>
+      <button id="submit" type="button">Submit ✓</button>
+      <button id="clear" type="button">Clear ✕</button>
+    </div>
+    <p id="need" class="need">First word: any letters you like</p>
+    <p id="message" class="message info">Tap letters to spell your first word.</p>
+    <details class="howto">
+      <summary>How to play</summary>
+      <ol>
+        <li>Tap letters that touch — up, down, sideways or diagonal — to spell a word of 3 or more letters. Tap the last letter again to undo it.</li>
+        <li>Press Submit or Enter. Real words score their length squared.</li>
+        <li><strong>The chain:</strong> after your first word, every new word must start with the last letter of the word before it. Keep the chain going and your multiplier grows: x2, x3, x4…</li>
+        <li>Break the chain and the word is refused. You have 90 seconds — find as many chained words as you can.</li>
+      </ol>
+      <p>Controls: mouse or touch to tap letters · Enter to submit · Esc to clear.</p>
+    </details>
+  </section>
+  <aside class="panel">
+    <div class="stat"><span class="label">Score</span><span id="score" class="big">0</span></div>
+    <div class="stat"><span class="label">Time left</span><span id="time" class="big">1:30</span><div class="time-bar"><div id="time-fill" class="time-fill"></div></div></div>
+    <div class="stat"><span class="label">Chain multiplier</span><span id="chain" class="big">x1</span><div class="chain-bar"><div id="chain-fill" class="chain-fill"></div></div></div>
+    <h2>Words found (<span id="found-count">0</span>)</h2>
+    <ol id="found" class="found"><li class="empty">No words yet — find your first one!</li></ol>
+    <button id="how-btn" type="button" class="ghost">How to play</button>
+  </aside>
+</main>
+
+<div id="start-overlay" class="overlay">
+  <div class="card">
+    <h2>CHAINWORD</h2>
+    <p class="lede">A 90-second word hunt with one twist: <strong>every word must start with the last letter of the word before it.</strong></p>
+    <ul class="rules">
+      <li>Tap touching letters to spell words of 3+ letters.</li>
+      <li>Score = word length squared × chain multiplier.</li>
+      <li>CHAIN → NET → TUNE: keep it going, the multiplier grows.</li>
+      <li>90 seconds. No two words alike. How long can you chain?</li>
+    </ul>
+    <button id="start-btn" type="button" class="big-btn">Start the round</button>
+    <p class="hint">Mouse or touch · Enter submits · Esc clears</p>
+  </div>
+</div>
+
+<div id="end-overlay" class="overlay" hidden>
+  <div class="card">
+    <h2>Time!</h2>
+    <p class="lede">Your round is over.</p>
+    <div class="final-stats">
+      <div><span class="label">Final score</span><span id="final-score" class="big">0</span></div>
+      <div><span class="label">Words found</span><span id="final-words" class="big">0</span></div>
+      <div><span class="label">Best chain</span><span id="final-chain" class="big">0</span></div>
+    </div>
+    <button id="again-btn" type="button" class="big-btn">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
