@@ -85,8 +85,12 @@ function handIn(): void {
   requireFolder(gameFrom, 'game/');
   requireFolder(shotsFrom, 'screenshots/');
 
-  rmSync(out, { recursive: true, force: true });
+  // The grader mounts /output itself, so it must never be removed,
+  // renamed or chmodded — only the entries inside it may be cleared.
   mkdirSync(out, { recursive: true });
+  for (const entry of readdirSync(out)) {
+    rmSync(join(out, entry), { recursive: true, force: true });
+  }
   stageFolder(gameFrom, join(out, 'game'));
   stageFolder(shotsFrom, join(out, 'screenshots'));
   const shotCount = verifyStaged(out);
